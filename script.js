@@ -1,6 +1,16 @@
 // Project Data
 const projects = [
     {
+        id: 13,
+        title: "Multi-Agent Reinforcement Learning for AUV Collision Avoidance",
+        description: "Independent PPO (IPPO) policies trained in a JAX-accelerated MuJoCo (MJX) simulation to steer a fleet of BlueROV2 Heavy AUVs along their goals while avoiding collisions with each other, using decentralized actor-critic learning.",
+        image: "./marl_auv_collision.jpg",
+        category: "reinforcement-learning",
+        tags: ["Reinforcement Learning", "Multi-Agent Systems", "IPPO", "MJX", "MuJoCo", "AUV"],
+        demoLink: "https://www.youtube.com/watch?v=XajNnXFk8-8",
+        // codeLink: "#"
+    },
+    {
         id: 12,
         title: "RL End-Effector Trajectory Tracking — Franka FR3",
         description: "Model-free SAC and SAC-LSTM policies trained in MuJoCo to control a 7-DOF Franka FR3 arm for 3D trajectory tracking — no IK, no robot model. SAC-LSTM achieves 0.67 cm steady-state error, 2.2× faster than MLP baseline.",
@@ -214,6 +224,9 @@ function renderProjects(projectsList) {
                         break;
                     case 12: // RL End-Effector Tracking
                         window.location.href = 'rl-end-effector-details.html';
+                        break;
+                    case 13: // MARL AUV Collision Avoidance
+                        window.location.href = 'marl-auv-collision-details.html';
                         break;
                     default:
                         window.location.href = `project-details.html?id=${project.id}`;

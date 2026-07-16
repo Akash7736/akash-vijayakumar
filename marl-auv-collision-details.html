@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Agent Reinforcement Learning for AUV Collision Avoidance</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .project-details-container {
+            max-width: 960px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .project-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .project-section h2 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 0.5rem;
+        }
+
+        .project-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-meta-item {
+            background-color: var(--gray);
+            padding: 0.4rem 0.9rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            border: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container container">
+            <a href="index.html" class="logo">Portfolio</a>
+            <button class="mobile-menu-btn">☰</button>
+            <ul class="nav-links">
+                <li><a href="index.html#projects">Projects</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Project Details -->
+    <main>
+        <div class="container">
+            <div class="project-details-container">
+                <h1>Multi-Agent Reinforcement Learning for AUV Collision Avoidance</h1>
+
+                <!-- Demo Video -->
+                <section class="project-section">
+                    <h2>Result Video</h2>
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/XajNnXFk8-8" allowfullscreen></iframe>
+                    </div>
+                </section>
+
+                <!-- Overview -->
+                <section class="project-section">
+                    <h2>Overview</h2>
+                    <div class="project-meta">
+                        <span class="project-meta-item"><strong>Domain:</strong> Multi-Agent Reinforcement Learning</span>
+                        <span class="project-meta-item"><strong>Vehicle:</strong> BlueROV2 Heavy AUV</span>
+                        <span class="project-meta-item"><strong>Simulator:</strong> MJX (JAX-accelerated MuJoCo)</span>
+                        <span class="project-meta-item"><strong>Algorithm:</strong> IPPO</span>
+                    </div>
+                    <p>
+                        A multi-agent reinforcement learning system where a fleet of BlueROV2 Heavy AUVs learns to
+                        navigate to individual goals while avoiding collisions with one another. Each agent is trained
+                        with <strong>Independent Proximal Policy Optimization (IPPO)</strong>, treating other agents as
+                        part of the environment rather than relying on a centralized critic.
+                    </p>
+                    <p>
+                        Training runs entirely in a JAX-accelerated MuJoCo (MJX) simulation, allowing thousands of
+                        environments to be simulated in parallel on GPU. Agents perceive nearby neighbours through a
+                        potential-field-style encoding baked into their observations, letting decentralized policies
+                        emerge coordinated, collision-free behaviour without explicit communication between vehicles.
+                    </p>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-section">
+                    <h3>About</h3>
+                    <p>A portfolio showcasing my laboratory projects and technical skills.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html#projects">Projects</a></li>
+                        <li><a href="index.html#about">About</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect</h3>
+                    <ul class="footer-links">
+                        <li><a href="https://github.com/Akash7736">GitHub</a></li>
+                        <li><a href="https://www.linkedin.com/in/akash-vijayakumar/">LinkedIn</a></li>
+                        <li><a href="https://scholar.google.com/citations?user=53ztiO4AAAAJ&hl=en">Google Scholar</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Akash Vijayakumar. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
