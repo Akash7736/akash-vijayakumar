@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robotic Manipulator with ADC Force-Feedback Grasping</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .project-details-container {
+            max-width: 960px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .project-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .project-section h2 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 0.5rem;
+        }
+
+        .project-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-meta-item {
+            background-color: var(--gray);
+            padding: 0.4rem 0.9rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            border: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container container">
+            <a href="index.html" class="logo">Portfolio</a>
+            <button class="mobile-menu-btn">☰</button>
+            <ul class="nav-links">
+                <li><a href="index.html#projects">Projects</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Project Details -->
+    <main>
+        <div class="container">
+            <div class="project-details-container">
+                <h1>Robotic Manipulator with ADC Force-Feedback Grasping</h1>
+
+                <!-- Demo Video -->
+                <section class="project-section">
+                    <h2>Result Video</h2>
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/Z-0fQPx9EXo" allowfullscreen></iframe>
+                    </div>
+                </section>
+
+                <!-- Overview -->
+                <section class="project-section">
+                    <h2>Overview</h2>
+                    <div class="project-meta">
+                        <span class="project-meta-item"><strong>Course:</strong> B31DD Mini-Project</span>
+                        <span class="project-meta-item"><strong>MCU:</strong> ATmega328P (Arduino Uno)</span>
+                        <span class="project-meta-item"><strong>Language:</strong> Bare-metal C (avr-gcc)</span>
+                        <span class="project-meta-item"><strong>Sensing:</strong> Force sensor via ADC</span>
+                    </div>
+                    <p>
+                        A robotic manipulator driven by an ATmega328P and programmed in bare-metal C using timers and
+                        interrupts. The arm grasps an object using <strong>force-sensor (ADC) feedback</strong>, holding the
+                        grip at a target force, then lifts the object automatically. An interrupt-driven emergency button
+                        releases the object immediately.
+                    </p>
+                    <p>
+                        The arm is monitored and controlled through an LCD and a live web dashboard connected over serial.
+                    </p>
+                </section>
+
+                <section class="project-section">
+                    <h2>Timers &amp; Interrupts</h2>
+                    <ul>
+                        <li><strong>Timer0 (CTC, 1 ms):</strong> system tick, also triggers the ADC and debounces the button</li>
+                        <li><strong>ADC auto-trigger:</strong> force sensor sampling, averaged over 8 samples</li>
+                        <li><strong>Timer1:</strong> 50 Hz pulse generation for the two hobby servos</li>
+                        <li><strong>Timer2 (CTC + OC2A):</strong> 38400 baud transmit to the STS servos</li>
+                        <li><strong>USART RX/UDRE:</strong> PC commands at 9600 baud</li>
+                        <li><strong>Pin change (PCINT4):</strong> emergency release button</li>
+                    </ul>
+                </section>
+
+                <section class="project-section">
+                    <h2>Resources</h2>
+                    <p><a href="atmega_manipulator_report.pdf" target="_blank">Project Report (PDF)</a></p>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-section">
+                    <h3>About</h3>
+                    <p>A portfolio showcasing my laboratory projects and technical skills.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html#projects">Projects</a></li>
+                        <li><a href="index.html#about">About</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect</h3>
+                    <ul class="footer-links">
+                        <li><a href="https://github.com/Akash7736">GitHub</a></li>
+                        <li><a href="https://www.linkedin.com/in/akash-vijayakumar/">LinkedIn</a></li>
+                        <li><a href="https://scholar.google.com/citations?user=53ztiO4AAAAJ&hl=en">Google Scholar</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Akash Vijayakumar. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

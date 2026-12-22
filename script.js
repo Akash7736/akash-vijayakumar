@@ -1,6 +1,16 @@
 // Project Data
 const projects = [
     {
+        id: 14,
+        title: "Robotic Manipulator with ADC Force-Feedback Grasping",
+        description: "ATmega328P robotic arm programmed in bare-metal C with timers and interrupts. Grasps an object using force-sensor (ADC) feedback, lifts it automatically, with an interrupt-driven emergency release and an LCD plus live web dashboard.",
+        image: "./atmega_manipulator.jpg",
+        category: "project",
+        tags: ["ATmega328P", "Embedded C", "Timers & Interrupts", "ADC", "Robotics"],
+        demoLink: "https://youtu.be/Z-0fQPx9EXo",
+        // codeLink: "#"
+    },
+    {
         id: 13,
         title: "Multi-Agent Reinforcement Learning for AUV Collision Avoidance",
         description: "Independent PPO (IPPO) policies trained in a JAX-accelerated MuJoCo (MJX) simulation to steer a fleet of BlueROV2 Heavy AUVs along their goals while avoiding collisions with each other, using decentralized actor-critic learning.",
@@ -227,6 +237,9 @@ function renderProjects(projectsList) {
                         break;
                     case 13: // MARL AUV Collision Avoidance
                         window.location.href = 'marl-auv-collision-details.html';
+                        break;
+                    case 14: // ATmega328P Manipulator
+                        window.location.href = 'atmega-manipulator-details.html';
                         break;
                     default:
                         window.location.href = `project-details.html?id=${project.id}`;
